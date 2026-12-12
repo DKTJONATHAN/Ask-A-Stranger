@@ -82,6 +82,15 @@
     <div class="modal-head"><div><p class="eyebrow small">A PROMISE TO YOU</p><h2>Strangers stay strangers.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div>
     <div class="privacy-copy"><p>Questions and answers are shown without names, profiles or locations. We don't provide messaging, follows or ways to contact another participant.</p><p>Your anonymous session is stored in this browser. Clearing site data or switching devices may mean you cannot access questions you previously published.</p><p>Please don't include names, phone numbers, addresses or other personal details in questions or answers. You can report content that feels unsafe.</p></div>
   </dialog>
+
+  <dialog id="ageDialog" class="modal age-modal" aria-labelledby="ageTitle">
+    <div class="modal-head"><div><p class="eyebrow small">BEFORE YOU ENTER</p><h2 id="ageTitle">A space for adults.</h2></div></div>
+    <p class="privacy-copy">Ask A Stranger is intended only for people aged 18 or older. The service contains anonymous user-submitted questions and answers, which may include sensitive or upsetting topics.</p>
+    <label class="age-confirm"><input type="checkbox" id="ageConfirm"> I confirm that I am at least 18 years old.</label>
+    <p class="age-error" id="ageError" role="alert"></p>
+    <button class="button button-primary" id="ageContinue" disabled>Continue <span>→</span></button>
+    <p class="age-links">By continuing, you agree to our <a href="/terms.html">Terms</a> and acknowledge our <a href="/privacy.html">Privacy Policy</a>.</p>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/app.js" defer></script>
 </body>
