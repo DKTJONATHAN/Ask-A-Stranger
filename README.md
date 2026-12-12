@@ -9,7 +9,7 @@ An anonymous, text-only question-and-answer space. People can ask, answer, or si
 - A participant may publish questions and answer other people's questions independently.
 - Participants cannot answer their own questions.
 - One answer per participant per question.
-- A skipped question is hidden from that participant for seven days.
+- A skipped question is excluded permanently from that participant's discovery feed. Previous can reopen it in the current browsing session.
 - Only the question owner can read its answers. Answer authors are never identified.
 - No ads, subscriptions, payments or monetization.
 
@@ -64,11 +64,10 @@ The initial version uses a random, signed, HttpOnly, Secure, SameSite=Lax browse
 ## Before public launch
 
 - Configure D1 and the production secret.
-- Add Turnstile client-side challenge and enforce server-side verification on publishing/answering.
-- Add moderation review tooling for reports, content removal and participant suspension.
+- Configure Cloudflare Turnstile with a public site key and server secret, then enforce verification on publishing/answering. Turnstile is not currently active.
 - Add account/session recovery or clearly retain the device-only limitation.
 - Complete operator identity/contact details in the privacy policy and terms, and obtain jurisdiction-specific legal review before public launch.
-- Add automated API and accessibility tests.
+- Run repository quality checks (npm test) on every change. Add full API integration and accessibility tests before major expansion.
 - Review privacy notice, retention policy and age/safety requirements for intended launch markets.
 
 ## Project layout
