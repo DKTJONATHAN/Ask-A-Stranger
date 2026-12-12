@@ -168,6 +168,7 @@ $("nativeShareButton").addEventListener("click",async()=>{
 document.querySelectorAll("[data-share-platform]").forEach(button=>button.addEventListener("click",async()=>{
   const platform=button.dataset.sharePlatform;
   button.disabled=true;
+  const popup=(platform==="instagram"||platform==="x"||platform==="facebook"||platform==="reddit")?window.open("about:blank","_blank"):null;
   try{
     if(platform==="instagram"){
       const blob=await getQuestionImage();
@@ -177,7 +178,7 @@ document.querySelectorAll("[data-share-platform]").forEach(button=>button.addEve
       }else{
         await saveQuestionImage();
         $("shareNote").textContent="Your image is saved. Open Instagram, create a post or story, and select the saved image.";
-        window.open("https://www.instagram.com/","_blank","noopener");
+        if(popup)popup.location.href="https://www.instagram.com/";
       }
       return;
     }
@@ -189,10 +190,10 @@ document.querySelectorAll("[data-share-platform]").forEach(button=>button.addEve
       facebook:"https://www.facebook.com/sharer/sharer.php?u="+url,
       reddit:"https://www.reddit.com/submit?url="+url+"&title="+text
     };
-    window.open(targets[platform],"_blank","noopener,noreferrer");
+    if(popup)popup.location.href=targets[platform];
     $("shareNote").textContent="The image has been saved. Attach ask-a-stranger-question.png to your "+(platform==="x"?"X":platform==="facebook"?"Facebook":"Reddit")+" post.";
     toast("Image saved. Attach it to your post.");
-  }catch(e){if(e.name!=="AbortError")toast(e.message||"Could not prepare your share.");}
+  }catch(e){if(popup)popup.close();if(e.name!=="AbortError")toast(e.message||"Could not prepare your share.");}
   finally{button.disabled=false;}
 }));
 
