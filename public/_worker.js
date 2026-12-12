@@ -74,11 +74,16 @@ async function handleApi(request,env){
     const age=await env.DB.prepare("SELECT age_verified_at FROM participants WHERE id=?").bind(id).first();
     if(!age?.age_verified_at) return withCookie(json({error:"Please confirm that you are at least 18 to use Ask A Stranger.",code:"AGE_VERIFICATION_REQUIRED"},403),s);
     if(path==="/api/questions/next" && method==="GET"){
-      const q=await env.DB.prepare(`SELECT q.id,q.text FROM questions q
+      // UUIDs are uniformly random; choose a random pivot and seek forward, wrapping once.
+      // This avoids sorting the entire eligible question pool with ORDER BY random().
+      const pivot=uuid();
+      const query=(operator)=>env.DB.prepare(`SELECT q.id,q.text FROM questions q
         WHERE q.status='active' AND q.owner_id<>?
         AND NOT EXISTS(SELECT 1 FROM answers a WHERE a.question_id=q.id AND a.answerer_id=?)
         AND NOT EXISTS(SELECT 1 FROM skips sk WHERE sk.question_id=q.id AND sk.participant_id=?)
-        ORDER BY random() LIMIT 1`).bind(id,id,id).first();
+        AND q.id ${operator} ?
+        ORDER BY q.id LIMIT 1`).bind(id,id,id,pivot);
+      const q=await query(">=").first() || await query("<").first();
       return withCookie(json({question:q||null}),s);
     }
     if(path==="/api/questions" && method==="POST"){
