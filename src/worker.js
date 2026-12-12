@@ -77,8 +77,8 @@ async function handleApi(request,env){
       const q=await env.DB.prepare(`SELECT q.id,q.text FROM questions q
         WHERE q.status='active' AND q.owner_id<>?
         AND NOT EXISTS(SELECT 1 FROM answers a WHERE a.question_id=q.id AND a.answerer_id=?)
-        AND NOT EXISTS(SELECT 1 FROM skips sk WHERE sk.question_id=q.id AND sk.participant_id=? AND sk.skipped_at>datetime('now','-7 days'))
-        ORDER BY (SELECT COUNT(*) FROM answers a2 WHERE a2.question_id=q.id) ASC, q.created_at ASC LIMIT 1`).bind(id,id,id).first();
+        AND NOT EXISTS(SELECT 1 FROM skips sk WHERE sk.question_id=q.id AND sk.participant_id=?)
+        ORDER BY random() LIMIT 1`).bind(id,id,id).first();
       return withCookie(json({question:q||null}),s);
     }
     if(path==="/api/questions" && method==="POST"){
@@ -132,8 +132,7 @@ function maybeCleanup(env,ctx){
   if(!env.DB || now-lastCleanupAt<60*60*1000) return;
   lastCleanupAt=now;
   ctx.waitUntil(Promise.all([
-    env.DB.prepare("DELETE FROM rate_limits WHERE expires_at < ?").bind(Math.floor(now/1000)).run(),
-    env.DB.prepare("DELETE FROM skips WHERE skipped_at < datetime('now','-30 days')").run()
+    env.DB.prepare("DELETE FROM rate_limits WHERE expires_at < ?").bind(Math.floor(now/1000)).run()
   ]).catch(()=>{}));
 }
 export default {
