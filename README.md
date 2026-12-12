@@ -17,6 +17,24 @@ An anonymous, text-only question-and-answer space. People can ask, answer, or si
 
 Cloudflare Workers + Static Assets and Cloudflare D1. No Supabase, Firebase, external database, media storage or analytics dependency.
 
+## Cloudflare Pages deployment (Advanced Mode)
+
+The repository includes `public/_worker.js`, a Pages Advanced Mode entry point that reuses the same API/session logic as `src/worker.js` and falls back to Pages static assets. The existing Workers deployment remains available until the Pages deployment is verified.
+
+Create a new Pages project from this GitHub repository with:
+- Production branch: `main`
+- Build command: leave empty
+- Build output directory: `public`
+
+After the first Pages deployment, open the Pages project settings and configure **production** bindings:
+- D1 database binding: variable name `DB`, database `ask-a-stranger` (the existing database; do not create a replacement).
+- Secret: `SESSION_SECRET` (use the same existing production secret value as the Worker; never put it in GitHub).
+- Add the same D1 binding and secret to preview deployments only if preview environments are intended to access production data. Prefer a separate preview database.
+
+Before testing, ensure production D1 has both migrations applied in order, including `0002_age_verification.sql`. Do not run the age-verification ALTER statement twice.
+
+Test the Pages `pages.dev` URL: load the homepage, confirm the age gate/session endpoint works, verify question discovery and publishing, and check that existing data remains visible through the same D1 database. Keep the original `workers.dev` deployment until all checks pass.
+
 ## Local development
 
 1. Install Node.js and Wrangler: `npm install --save-dev wrangler`.
