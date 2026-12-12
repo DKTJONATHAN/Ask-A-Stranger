@@ -17,6 +17,8 @@ document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>
 $("askFromMine").addEventListener("click",()=>showView("ask"));
 $("privacyButton").addEventListener("click",()=>$("infoDialog").showModal());
 $("reportLink").addEventListener("click",()=>{$("infoDialog").showModal();});
+$("ageConfirm").addEventListener("change",e=>{$("ageContinue").disabled=!e.target.checked;});
+$("ageContinue").addEventListener("click",async()=>{try{await api("/age-verification",{method:"POST",body:JSON.stringify({confirmed:true})});$("ageDialog").close();await loadQuestion();}catch(e){$("ageError").textContent=e.message;}});
 document.querySelectorAll(".close-dialog").forEach(btn=>btn.addEventListener("click",()=>btn.closest("dialog").close()));
 $("answerInput").addEventListener("input",e=>$("answerCount").textContent=e.target.value.length+" / 1,200");
 $("questionInput").addEventListener("input",e=>$("questionCount").textContent=e.target.value.length+" / 280");
@@ -64,4 +66,4 @@ async function openAnswers(q){
     data.answers.forEach(a=>{const item=document.createElement("div");item.className="answer-item";item.textContent=a.text;const small=document.createElement("small");small.textContent="ANONYMOUS ANSWER";item.append(small);$("answerList").append(item);});
   }catch(e){$("answerList").textContent=e.message;}
 }
-(async()=>{try{state.session=await api("/session");await loadQuestion();}catch(e){$("questionText").textContent="The app is not connected yet.";toast(e.message);}})();
+(async()=>{try{state.session=await api("/session");if(!state.session.ageVerified){$("ageDialog").showModal();return;}await loadQuestion();}catch(e){$("questionText").textContent="The app is not connected yet.";toast(e.message);}})();
