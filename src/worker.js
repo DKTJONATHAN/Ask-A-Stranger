@@ -31,7 +31,7 @@ async function participant(request,env){
 async function body(request){
   const raw=await request.text();
   if(new TextEncoder().encode(raw).byteLength>MAX_BODY) throw new Error("Request is too large.");
-  try{return JSON.parse(raw);}catch{return null;}
+  try{return JSON.parse(raw) || {};}catch{return {};}
 }
 function checkOrigin(request){
   const origin=request.headers.get("Origin");
@@ -129,6 +129,7 @@ async function handleApi(request,env){
     }
     return json({error:"Not found."},404);
   }catch(error){
+    if(error?.message==="Request is too large.") return json({error:"Request is too large."},413);
     console.error("Ask A Stranger API failure:",error);
     return json({error:"Something went wrong. Please try again."},500);
   }
