@@ -29,9 +29,9 @@
       </section>
 
       <nav class="tabs" aria-label="Main navigation">
-        <button class="tab active" data-view="discover"><span class="tab-icon">◉</span> Discover</button>
+        <button class="tab active" data-view="discover"><span class="tab-icon">◉</span> Questions</button>
+        <button class="tab" data-view="mine"><span class="tab-icon">▤</span> Answers</button>
         <button class="tab" data-view="ask"><span class="tab-icon">＋</span> Ask</button>
-        <button class="tab" data-view="mine"><span class="tab-icon">▤</span> My questions</button>
       </nav>
 
       <section class="view active" id="discoverView">
@@ -40,7 +40,7 @@
           <span class="counter" id="questionCounter">A question at a time</span>
         </div>
         <article class="question-card" id="questionCard">
-          <div class="card-topline"><span class="anonymous-label"><span class="tiny-spark">✳</span> FROM A STRANGER</span><span class="card-number" id="cardNumber">—</span></div>
+          <div class="card-topline"><span class="anonymous-label"><span class="tiny-spark">✳</span> FROM A STRANGER</span></div>
           <div class="question-content" id="questionText">Finding a question for you…</div>
           <div class="card-footer"><span class="card-hint">No names. No context. Just the question.</span><span class="card-decoration">“ ”</span></div>
         </article>
@@ -48,7 +48,7 @@
           <label class="sr-only" for="answerInput">Your answer</label>
           <textarea id="answerInput" maxlength="1200" placeholder="Say what you really think…" rows="3"></textarea>
           <div class="answer-meta"><span id="answerCount">0 / 1,200</span><span>Your answer stays anonymous.</span></div>
-          <div class="action-row"><button class="button button-quiet" id="skipButton">Next <span>→</span></button><button class="button button-primary" id="answerButton">Send answer <span>→</span></button></div>
+          <div class="action-row"><button class="button button-quiet" id="previousButton" disabled><span>←</span> Previous</button><div class="action-group"><button class="button button-quiet" id="skipButton">Next <span>→</span></button><button class="button button-primary" id="answerButton">Send answer <span>→</span></button></div></div>
         </div>
         <div class="empty-state hidden" id="emptyDiscover"><span class="empty-icon">✳</span><h3>That's all for now.</h3><p>You've reached the end of the question box. Come back soon for another perspective.</p><button class="button button-outline" id="refreshButton">Try again</button></div>
       </section>
@@ -65,7 +65,7 @@
       </section>
 
       <section class="view" id="mineView">
-        <div class="section-heading"><div><p class="eyebrow small">YOUR LITTLE CORNER</p><h2>Questions you've asked</h2></div><button class="text-button" id="askFromMine">＋ Ask something</button></div>
+        <div class="section-heading"><div><p class="eyebrow small">HEAR FROM STRANGERS</p><h2>Answers to your questions</h2></div><button class="text-button" id="askFromMine">＋ Ask something</button></div>
         <div id="myQuestions" class="my-questions"><div class="loading-line">Loading your questions…</div></div>
       </section>
     </main>
