@@ -14,8 +14,6 @@ database_name = "ask-a-stranger"
 database_id = "7eb86a42-c4a9-4d24-9cc9-8cd402a4aeaa"
 migrations_dir = "migrations"
 
-[triggers]
-crons = ["17 * * * *"]
 
 [observability]
 enabled = true
