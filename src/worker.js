@@ -41,9 +41,8 @@ function checkOrigin(request){
 async function rateLimit(env, id, action, limit, windowSeconds=3600){
   const now=Math.floor(Date.now()/1000), bucket=Math.floor(now/windowSeconds);
   const key=id+":"+action+":"+bucket;
-  await env.DB.prepare("INSERT INTO rate_limits (rate_key, hits, expires_at) VALUES (?,1,?) ON CONFLICT(rate_key) DO UPDATE SET hits=hits+1").bind(key,now+windowSeconds).run();
-  const row=await env.DB.prepare("SELECT hits FROM rate_limits WHERE rate_key=?").bind(key).first();
-  return row && row.hits<=limit;
+  const row=await env.DB.prepare("INSERT INTO rate_limits (rate_key,hits,expires_at) VALUES (?,1,?) ON CONFLICT(rate_key) DO UPDATE SET hits=hits+1 RETURNING hits").bind(key,(bucket+1)*windowSeconds).first();
+  return !!row && row.hits<=limit;
 }
 async function turnstile(request,env){
   if(!env.TURNSTILE_SECRET) return true;
@@ -63,9 +62,17 @@ async function handleApi(request,env){
   const url=new URL(request.url), path=url.pathname, method=request.method;
   try{
     if(path==="/api/session" && method==="GET"){
-      const s=await participant(request,env);return withCookie(json({ok:true,anonymous:true}),s);
+      const s=await participant(request,env);const row=await env.DB.prepare("SELECT age_verified_at FROM participants WHERE id=?").bind(s.id).first();return withCookie(json({ok:true,anonymous:true,ageVerified:!!row?.age_verified_at}),s);
     }
     const s=await participant(request,env), id=s.id;
+    if(path==="/api/age-verification" && method==="POST"){
+      const data=await body(request);
+      if(data.confirmed!==true) return json({error:"You must confirm that you are at least 18."},400);
+      await env.DB.prepare("UPDATE participants SET age_verified_at=datetime('now') WHERE id=?").bind(id).run();
+      return withCookie(json({ok:true,ageVerified:true}),s);
+    }
+    const age=await env.DB.prepare("SELECT age_verified_at FROM participants WHERE id=?").bind(id).first();
+    if(!age?.age_verified_at) return withCookie(json({error:"Please confirm that you are at least 18 to use Ask A Stranger.",code:"AGE_VERIFICATION_REQUIRED"},403),s);
     if(path==="/api/questions/next" && method==="GET"){
       const q=await env.DB.prepare(`SELECT q.id,q.text FROM questions q
         WHERE q.status='active' AND q.owner_id<>?
@@ -77,12 +84,12 @@ async function handleApi(request,env){
     if(path==="/api/questions" && method==="POST"){
       const data=await body(request), text=String(data.text||"").trim();
       if(text.length<10||text.length>280)return json({error:"Questions must be between 10 and 280 characters."},400);
-      if(!await rateLimit(env,id,"ask",10))return json({error:"You've asked enough questions for now. Please try again later."},429);
+      if(!await rateLimit(env,id,"ask_short",3,600) || !await rateLimit(env,id,"ask",10))return json({error:"Question limit reached. Please wait before asking again."},429);
       const qid=uuid();await env.DB.prepare("INSERT INTO questions (id,owner_id,text,status,created_at) VALUES (?,?,?,'active',datetime('now'))").bind(qid,id,text).run();
       return withCookie(json({ok:true,id:qid}),s);
     }
     if(path==="/api/questions/skip" && method==="POST"){
-      const data=await body(request);if(!data.questionId)return json({error:"Question is required."},400);
+      const data=await body(request);if(!data.questionId)return json({error:"Question is required."},400);if(!await rateLimit(env,id,"skip",120))return json({error:"Please slow down before skipping more questions."},429);
       await env.DB.prepare("INSERT OR IGNORE INTO skips (participant_id,question_id,skipped_at) VALUES (?,?,datetime('now'))").bind(id,data.questionId).run();
       return withCookie(json({ok:true}),s);
     }
@@ -92,7 +99,7 @@ async function handleApi(request,env){
       const q=await env.DB.prepare("SELECT id,owner_id,status FROM questions WHERE id=?").bind(qid).first();
       if(!q||q.status!=="active")return json({error:"That question is no longer available."},404);
       if(q.owner_id===id)return json({error:"You cannot answer your own question."},403);
-      if(!await rateLimit(env,id,"answer",40))return json({error:"You've sent enough answers for now. Please try again later."},429);
+      if(!await rateLimit(env,id,"answer_short",10,600) || !await rateLimit(env,id,"answer",40))return json({error:"Answer limit reached. Please wait before answering again."},429);
       try{await env.DB.prepare("INSERT INTO answers (id,question_id,answerer_id,text,created_at) VALUES (?,?,?,?,datetime('now'))").bind(uuid(),qid,id,text).run();}
       catch(e){if(String(e).includes("UNIQUE"))return json({error:"You've already answered this question."},409);throw e;}
       return withCookie(json({ok:true}),s);
@@ -111,7 +118,7 @@ async function handleApi(request,env){
     }
     if(path==="/api/reports" && method==="POST"){
       const data=await body(request), kind=data.kind==="answer"?"answer":"question", target=String(data.targetId||""), reason=String(data.reason||"other").slice(0,40);
-      if(!target)return json({error:"Content to report is required."},400);
+      if(!target)return json({error:"Content to report is required."},400);if(!await rateLimit(env,id,"report",10))return json({error:"Report limit reached. Please try again later."},429);
       await env.DB.prepare("INSERT INTO reports (id,reporter_id,target_kind,target_id,reason,created_at) VALUES (?,?,?,?,?,datetime('now'))").bind(uuid(),id,kind,target,reason).run();
       return withCookie(json({ok:true}),s);
     }
