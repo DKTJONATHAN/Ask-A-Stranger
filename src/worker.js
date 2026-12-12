@@ -1,6 +1,7 @@
 const COOKIE = "aas_session";
 const DAY = 86400;
 const MAX_BODY = 8192;
+let lastCleanupAt = 0;
 
 function json(data, status=200, headers={}) {
   return new Response(JSON.stringify(data), {status, headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
@@ -119,16 +120,20 @@ async function handleApi(request,env){
     return json({error:error.message||"Unexpected server error."},500);
   }
 }
+function maybeCleanup(env,ctx){
+  const now=Date.now();
+  if(!env.DB || now-lastCleanupAt<60*60*1000) return;
+  lastCleanupAt=now;
+  ctx.waitUntil(Promise.all([
+    env.DB.prepare("DELETE FROM rate_limits WHERE expires_at < ?").bind(Math.floor(now/1000)).run(),
+    env.DB.prepare("DELETE FROM skips WHERE skipped_at < datetime('now','-30 days')").run()
+  ]).catch(()=>{}));
+}
 export default {
-  async fetch(request,env){
+  async fetch(request,env,ctx){
+    maybeCleanup(env,ctx);
     const url=new URL(request.url);
     if(url.pathname.startsWith("/api/"))return handleApi(request,env);
     return env.ASSETS.fetch(request);
-  },
-  async scheduled(event,env,ctx){
-    ctx.waitUntil(Promise.all([
-      env.DB.prepare("DELETE FROM rate_limits WHERE expires_at < ?").bind(Math.floor(Date.now()/1000)).run(),
-      env.DB.prepare("DELETE FROM skips WHERE skipped_at < datetime('now','-30 days')").run()
-    ]));
   }
 };
