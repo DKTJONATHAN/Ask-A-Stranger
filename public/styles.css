@@ -115,3 +115,7 @@
  .modal{padding:19px}
 }
 @media(max-width:380px){.tab{font-size:10px}.tab-icon{display:none}}
+
+.empty-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.empty-actions [hidden]{display:none!important}
+@media(max-width:420px){.empty-actions{flex-direction:column}.empty-actions .button{width:100%}}
