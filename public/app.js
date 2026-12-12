@@ -16,7 +16,7 @@ function showView(name){
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>showView(btn.dataset.view)));
 $("askFromMine").addEventListener("click",()=>showView("ask"));
 $("privacyButton").addEventListener("click",()=>$("infoDialog").showModal());
-$("reportLink").addEventListener("click",()=>$("infoDialog").showModal());
+
 $("ageConfirm").addEventListener("change",e=>{$("ageContinue").disabled=!e.target.checked;});
 $("ageContinue").addEventListener("click",async()=>{try{await api("/age-verification",{method:"POST",body:JSON.stringify({confirmed:true})});$("ageDialog").close();await loadQuestion();}catch(e){$("ageError").textContent=e.message;}});
 document.querySelectorAll(".close-dialog").forEach(btn=>btn.addEventListener("click",()=>btn.closest("dialog").close()));
@@ -31,6 +31,7 @@ function renderQuestion(q){
   $("answerInput").value="";
   $("answerCount").textContent="0 / 1,200";
   $("previousButton").disabled=state.history.length===0;
+  $("emptyPreviousButton").hidden=true;
 }
 async function loadQuestion(){
   if(state.loading)return;
@@ -47,6 +48,7 @@ async function loadQuestion(){
       $("questionText").textContent="";
       $("questionCounter").textContent="No more questions";
       $("previousButton").disabled=state.history.length===0;
+      $("emptyPreviousButton").hidden=state.history.length===0;
     }else renderQuestion(data.question);
   }catch(e){$("questionText").textContent="We couldn't load a question.";toast(e.message);}
   finally{state.loading=false;}
@@ -65,6 +67,12 @@ $("skipButton").addEventListener("click",async()=>{
 });
 $("previousButton").addEventListener("click",()=>{
   if(!state.history.length||state.loading)return;
+  renderQuestion(state.history.pop());
+});
+$("emptyPreviousButton").addEventListener("click",()=>{
+  if(!state.history.length||state.loading)return;
+  $("emptyDiscover").classList.add("hidden");
+  $("answerArea").classList.remove("hidden");
   renderQuestion(state.history.pop());
 });
 $("answerButton").addEventListener("click",async()=>{
