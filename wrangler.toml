@@ -1,19 +1,9 @@
-name = "askastranger"
-main = "src/worker.js"
+name = "ask-a-stranger"
 compatibility_date = "2026-12-12"
-workers_dev = true
-
-[assets]
-directory = "./public"
-binding = "ASSETS"
-not_found_handling = "single-page-application"
+pages_build_output_dir = "./public"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "ask-a-stranger"
 database_id = "7eb86a42-c4a9-4d24-9cc9-8cd402a4aeaa"
-migrations_dir = "migrations"
-
-
-[observability]
-enabled = true
+migrations_dir = "../migrations"
