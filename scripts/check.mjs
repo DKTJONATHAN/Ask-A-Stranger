@@ -1,0 +1,23 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const html = read("../public/index.html");
+const app = read("../public/app.js");
+const worker = read("../src/worker.js");
+const pagesWorker = read("../public/_worker.js");
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+
+assert.equal(new Set(ids).size, ids.length, "HTML contains duplicate IDs");
+for (const id of ["discoverView","askView","mineView","previousButton","emptyPreviousButton","skipButton","answerButton","publishButton","myQuestions"]) {
+  assert.ok(ids.includes(id), `Missing required UI element: ${id}`);
+}
+assert.ok(app.includes('api("/questions/next")'), "Question discovery API call is missing");
+assert.ok(app.includes('api("/questions/skip"'), "Skip API call is missing");
+assert.ok(app.includes('renderQuestion(state.history.pop())'), "Previous-question history is missing");
+assert.ok(worker.includes("AND NOT EXISTS(SELECT 1 FROM skips sk WHERE sk.question_id=q.id AND sk.participant_id=?)"), "Permanent skip exclusion is missing");
+assert.ok(worker.includes("ORDER BY q.id LIMIT 1"), "Indexed question selection is missing");
+assert.equal(worker, pagesWorker, "Pages and Worker API implementations must stay identical");
+assert.ok(html.includes('rel="canonical"'), "Canonical URL is missing");
+assert.ok(html.includes('property="og:title"'), "Open Graph title is missing");
+console.log("Ask A Stranger checks passed.");
