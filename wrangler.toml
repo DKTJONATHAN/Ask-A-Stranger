@@ -11,7 +11,7 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "DB"
 database_name = "ask-a-stranger"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "7eb86a42-c4a9-4d24-9cc9-8cd402a4aeaa"
 migrations_dir = "migrations"
 
 [triggers]
