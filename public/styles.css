@@ -63,3 +63,10 @@
 @media(prefers-reduced-motion:reduce){
   .question-card{transition:none}
 }
+
+/* Icon-only paper jet send control */
+#publishButton{width:48px;height:44px;min-width:48px;padding:0;display:inline-grid;place-items:center;font-size:0}
+.paper-jet-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#publishButton:hover .paper-jet-icon{transform:translate(2px,-2px) rotate(-4deg)}
+.paper-jet-icon{transition:transform .18s ease}
+@media(max-width:650px){.form-foot #publishButton{width:48px}}
