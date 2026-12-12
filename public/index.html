@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5f1">
-  <meta name="description" content="Ask a stranger. Answer honestly. No names, no profiles, just human perspectives.">
+  <meta name="description" content="Ask a stranger. Answer honestly. Discover random questions and share your perspective anonymously.">
+  <link rel="canonical" href="https://ask-a-stranger.pages.dev/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ask A Stranger">
+  <meta property="og:title" content="Ask A Stranger — Questions without identities">
+  <meta property="og:description" content="A question from someone you'll never meet. An honest answer from someone they'll never know.">
+  <meta property="og:url" content="https://ask-a-stranger.pages.dev/">
+  <meta name="twitter:card" content="summary">
   <title>Ask A Stranger — Questions without identities</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -50,7 +58,7 @@
           <div class="answer-meta"><span id="answerCount">0 / 1,200</span><span>Your answer stays anonymous.</span></div>
           <div class="action-row"><button class="button button-quiet" id="previousButton" disabled><span>←</span> Previous</button><div class="action-group"><button class="button button-quiet" id="skipButton">Next <span>→</span></button><button class="button button-primary" id="answerButton">Send answer <span>→</span></button></div></div>
         </div>
-        <div class="empty-state hidden" id="emptyDiscover"><span class="empty-icon">✳</span><h3>That's all for now.</h3><p>You've reached the end of the question box. Come back soon for another perspective.</p><button class="button button-outline" id="refreshButton">Try again</button></div>
+        <div class="empty-state hidden" id="emptyDiscover"><span class="empty-icon">✳</span><h3>That's all for now.</h3><p>You've reached the end of the question box. Come back soon for another perspective.</p><div class="empty-actions"><button class="button button-quiet" id="emptyPreviousButton" hidden>← Previous question</button><button class="button button-outline" id="refreshButton">Try again</button></div></div>
       </section>
 
       <section class="view" id="askView">
@@ -70,7 +78,7 @@
       </section>
     </main>
 
-    <footer><span>ASK A STRANGER<span class="brand-period">.</span></span><span>Just people. Just questions.</span><button id="reportLink" class="footer-link">Privacy &amp; safety</button></footer>
+    <footer><span>ASK A STRANGER<span class="brand-period">.</span></span><span>Just people. Just questions.</span><a id="reportLink" class="footer-link" href="/privacy.html">Privacy &amp; safety</a></footer>
   </div>
 
   <dialog id="answersDialog" class="modal">
