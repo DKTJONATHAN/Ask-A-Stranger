@@ -15,7 +15,7 @@ An anonymous, text-only question-and-answer space. People can ask, answer, or si
 
 ## Stack
 
-Cloudflare Workers + Static Assets, Cloudflare D1, and Cron Triggers. No Supabase, Firebase, external database, media storage or analytics dependency.
+Cloudflare Workers + Static Assets and Cloudflare D1. No Supabase, Firebase, external database, media storage or analytics dependency.
 
 ## Local development
 
@@ -27,6 +27,10 @@ Cloudflare Workers + Static Assets, Cloudflare D1, and Cron Triggers. No Supabas
 6. Run: `npx wrangler dev`.
 
 For production, apply migrations with `npx wrangler d1 migrations apply ask-a-stranger --remote`, set a unique production `SESSION_SECRET`, then deploy with `npx wrangler deploy`.
+
+## Production database migrations
+
+Apply migrations in order to the production D1 database using Cloudflare Dashboard → D1 → ask-a-stranger → Console, or Wrangler. Migration `0002_age_verification.sql` adds server-enforced adult confirmation.
 
 ## Environment secrets
 
@@ -45,6 +49,7 @@ The initial version uses a random, signed, HttpOnly, Secure, SameSite=Lax browse
 - Add Turnstile client-side challenge and enforce server-side verification on publishing/answering.
 - Add moderation review tooling for reports, content removal and participant suspension.
 - Add account/session recovery or clearly retain the device-only limitation.
+- Complete operator identity/contact details in the privacy policy and terms, and obtain jurisdiction-specific legal review before public launch.
 - Add automated API and accessibility tests.
 - Review privacy notice, retention policy and age/safety requirements for intended launch markets.
 
