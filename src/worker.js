@@ -29,9 +29,9 @@ async function participant(request,env){
   return session;
 }
 async function body(request){
-  const length=Number(request.headers.get("content-length")||0);
-  if(length>MAX_BODY) throw new Error("Request is too large.");
-  return await request.json();
+  const raw=await request.text();
+  if(new TextEncoder().encode(raw).byteLength>MAX_BODY) throw new Error("Request is too large.");
+  try{return JSON.parse(raw);}catch{return null;}
 }
 function checkOrigin(request){
   const origin=request.headers.get("Origin");
@@ -129,7 +129,8 @@ async function handleApi(request,env){
     }
     return json({error:"Not found."},404);
   }catch(error){
-    return json({error:error.message||"Unexpected server error."},500);
+    console.error("Ask A Stranger API failure:",error);
+    return json({error:"Something went wrong. Please try again."},500);
   }
 }
 function maybeCleanup(env,ctx){
