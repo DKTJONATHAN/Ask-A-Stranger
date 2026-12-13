@@ -149,3 +149,24 @@
 .donation-warning{grid-column:1/-1;margin:0;color:#865b2d;background:#f8f1e6;padding:9px 11px;border-radius:5px;font-size:10px;line-height:1.55}
 .support-footnote{border-top:1px solid var(--line);padding-top:13px;margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
 @media(max-width:520px){.support-modal{padding:19px}.donation-method{grid-template-columns:minmax(0,1fr);gap:9px}.donation-copy{justify-self:start}.support-link{font-size:10px}}
+
+
+/* Header navigation: keep the three primary destinations visible */
+.topbar{gap:18px}
+.topbar-tabs{display:flex;align-items:center;justify-content:center;gap:5px;max-width:none;margin:0;padding:0;border:0;flex:0 0 auto}
+.topbar-tabs .tab{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;white-space:nowrap}
+.topbar-tabs .tab.active{background:var(--green-pale);color:var(--green-dark)}
+.nav-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:760px){
+ .app-shell{padding:0 20px}
+ .topbar{height:auto;min-height:72px;flex-wrap:wrap;gap:0;padding:12px 0 10px}
+ .topbar .brand{margin-right:auto}
+ .topbar .top-note{display:none}
+ .topbar-tabs{order:3;flex:1 0 100%;margin-top:12px;padding-top:9px;border-top:1px solid var(--line);justify-content:space-around}
+ .topbar-tabs .tab{flex:1;padding:10px 6px;font-size:11px;min-height:42px}
+ .topbar-tabs .nav-icon{width:17px;height:17px}
+ .intro{padding-top:48px}
+}
+@media(max-width:380px){
+ .topbar-tabs .tab{gap:5px;font-size:10px}
+}
