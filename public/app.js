@@ -215,7 +215,7 @@ async function loadMine(){
   try{
     const data=await api("/my/questions");
     if(!data.questions.length){
-      $("myQuestions").innerHTML='<div class="answers-empty"><span class="empty-icon"><svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#sparkle"></use></svg></span><h3>Your answers will appear here.</h3><p>When strangers respond to a question you have asked, you can read their anonymous replies here.</p><button class="button button-outline" id="askFirstQuestion">＋ Ask your first question</button></div>';
+      $("myQuestions").innerHTML='<div class="answers-empty"><span class="empty-icon"><svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#sparkle"></use></svg></span><h3>Your answers will appear here.</h3><p>When strangers respond to a question you have asked, you can read their anonymous replies here.</p><button class="button button-outline" id="askFirstQuestion"><svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#plus"></use></svg> Ask your first question</button></div>';
       $("askFirstQuestion").addEventListener("click",()=>showView("ask"));return;
     }
     $("myQuestions").replaceChildren(...data.questions.map(q=>{
