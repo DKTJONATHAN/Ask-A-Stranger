@@ -140,6 +140,7 @@ async function saveQuestionImage(){
   return blob;
 }
 $("supportButton").addEventListener("click",()=>$("supportDialog").showModal());
+document.querySelectorAll("[data-open-support]").forEach(button=>button.addEventListener("click",()=>$("supportDialog").showModal()));
 document.querySelectorAll("[data-copy-donation]").forEach(button=>button.addEventListener("click",async()=>{
   const value=button.dataset.copyDonation;
   try{
