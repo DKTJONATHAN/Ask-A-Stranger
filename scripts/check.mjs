@@ -17,8 +17,10 @@ assert.ok(html.includes('id="supportDialog"'), "Donation dialog is missing");
 assert.ok(html.includes('class="christmas-sticker"'), "Christmas header sticker is missing");
 assert.ok(html.includes('class="christmas-ribbon"'), "Christmas greeting ribbon is missing");
 assert.ok(html.includes('data-open-support>Help keep us online'), "Christmas donation CTA is missing");
-assert.ok(html.includes('1f385.svg') && html.includes('1f384.svg') && html.includes('1f381.svg'), "Freely licensed Christmas graphics are missing");
-assert.ok(html.includes('https://github.com/jdecked/twemoji'), "Twemoji attribution is missing");
+for (const asset of ["/assets/christmas-tree.svg","/assets/christmas-gift.svg","/assets/christmas-santa.svg"]) {
+  assert.ok(html.includes(asset), `Missing self-hosted Christmas SVG: ${asset}`);
+}
+
 for (const key of ["bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9","CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK"]) assert.ok(html.includes(key), `Missing donation detail: ${key}`);
 assert.ok(html.includes("USDT using the Solana network"), "USDT network warning is missing");
 assert.ok(html.includes("Continue to checkout"), "Hosted contribution checkout is missing");
