@@ -39,3 +39,13 @@ assert.equal(worker, pagesWorker, "Pages and Worker API implementations must sta
 assert.ok(html.includes('rel="canonical"'), "Canonical URL is missing");
 assert.ok(html.includes('property="og:title"'), "Open Graph title is missing");
 console.log("Ask A Stranger checks passed.");
+
+const iconSprite = read("../public/assets/icons.svg");
+assert.ok(!html.includes("cdn.simpleicons.org"), "External brand icon CDN must not be used");
+assert.ok(html.includes("/assets/icons.svg#bitcoin"), "Bitcoin must use the local SVG sprite");
+assert.ok(html.includes("/assets/icons.svg#buymeacoffee"), "Buy Me a Coffee must use the local SVG sprite");
+for (const symbol of ["questions","answers","plus","arrow-left","arrow-right","share","send","heart","close","download","copy","refresh","lock","sparkle","shield-check","social-x","social-facebook","social-reddit","social-instagram"]) {
+  assert.ok(iconSprite.includes(`id="${symbol}"`), `Missing SVG symbol: ${symbol}`);
+}
+assert.ok(html.includes("/assets/icons.svg#"), "HTML buttons should use the self-hosted SVG sprite");
+assert.ok(app.includes("/assets/icons.svg#arrow-right"), "Dynamic question row arrow must use SVG");
