@@ -30,7 +30,7 @@
         <span>ask a stranger<span class="brand-period">.</span></span>
       </a>
       <div class="top-note"><span class="status-dot"></span> A little more human, anonymously</div>
-      <button class="top-donate-button" type="button" data-open-support>♡ Donate to us</button>
+      <button class="top-donate-button" type="button" data-open-support>Support</button>
       <button class="icon-button" id="privacyButton" aria-label="Privacy information" title="Privacy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
       </button>
@@ -105,7 +105,15 @@
   </dialog>
   <dialog id="supportDialog" class="modal support-modal" aria-labelledby="supportTitle">
     <div class="modal-head"><div><p class="eyebrow small">KEEP THIS SPACE OPEN</p><h2 id="supportTitle">Help keep it running.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div>
-    <p class="support-intro">Ask A Stranger is free to use. If you enjoy this little corner of the internet, you can voluntarily help with the costs of keeping it online. Every contribution is appreciated; there's no pressure.</p>
+    <p class="support-intro">Ask A Stranger is free to use. Your contribution helps cover the costs of keeping this space online. Every contribution is voluntary and appreciated.</p>
+    <section class="checkout-feature" aria-label="Hosted contribution checkout">
+      <div class="checkout-feature-copy">
+        <span class="donation-label"><img class="donation-brand-icon" src="https://cdn.simpleicons.org/buymeacoffee" alt="" loading="lazy" referrerpolicy="no-referrer"> BUY ME A COFFEE</span>
+        <h3>Make a contribution</h3>
+        <p>Continue to our hosted checkout, choose an amount and complete your contribution there.</p>
+      </div>
+      <a class="button button-primary checkout-button" href="https://buymeacoffee.com/ask.a.stranger?new=1" target="_blank" rel="noopener noreferrer">Continue to checkout <span aria-hidden="true">↗</span></a>
+    </section>
     <div class="donation-method">
       <div><span class="donation-label"><img class="donation-brand-icon" src="https://cdn.simpleicons.org/bitcoin" alt="Bitcoin" loading="lazy" referrerpolicy="no-referrer"> BITCOIN · BTC</span><code class="donation-address">bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9</code></div>
       <button class="button button-outline donation-copy" type="button" data-copy-donation="bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9">Copy address</button>
@@ -118,14 +126,6 @@
       <div><span class="donation-label"><img class="donation-brand-icon" src="https://cdn.simpleicons.org/tether" alt="Tether" loading="lazy" referrerpolicy="no-referrer"> USDT · SOLANA NETWORK</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
       <button class="button button-outline donation-copy" type="button" data-copy-donation="CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK">Copy address</button>
       <p class="donation-warning">Only send USDT using the Solana network to this address. Do not send USDT over another network.</p>
-    </div>
-    <div class="donation-method">
-      <div><span class="donation-label"><img class="donation-brand-icon" src="https://cdn.simpleicons.org/buymeacoffee" alt="Buy Me a Coffee" loading="lazy" referrerpolicy="no-referrer"> BUY ME A COFFEE</span><span class="support-footnote">Prefer a quick one-time contribution? Support us through Buy Me a Coffee.</span></div>
-      <a class="button button-primary donation-copy" href="https://buymeacoffee.com/ask.a.stranger?new=1" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
-    </div>
-    <div class="donation-method">
-      <div><span class="donation-label"><img class="donation-brand-icon" src="https://cdn.simpleicons.org/paypal" alt="PayPal" loading="lazy" referrerpolicy="no-referrer"> PAYPAL</span><code class="donation-address">jonathanmwaniki07@gmail.com</code></div>
-      <button class="button button-outline donation-copy" type="button" data-copy-donation="jonathanmwaniki07@gmail.com">Copy email</button>
     </div>
     <p class="support-footnote">Please double-check the network and address in your wallet before confirming a transfer. Donations are voluntary and are not required to use the app.</p>
   </dialog>
