@@ -29,12 +29,14 @@
         <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
         <span>ask a stranger<span class="brand-period">.</span></span>
       </a>
-      <nav class="tabs topbar-tabs" aria-label="Main navigation">
-        <button class="tab active" data-view="discover"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg><span>Questions</span></button>
-        <button class="tab" data-view="mine"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v13H5v-13a2 2 0 0 1 2-2Z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg><span>Answers</span></button>
-        <button class="tab" data-view="ask"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Ask</span></button>
-      </nav>
       <div class="top-note"><span class="status-dot"></span> A little more human, anonymously</div>
+      <div class="top-donation-icons" aria-label="Support options">
+        <button class="top-donation-icon" type="button" data-open-support aria-label="Bitcoin donation" title="Bitcoin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16M7 7h8a3 3 0 0 1 0 6H7h9a3 3 0 0 1 0 6H7"/><path d="M11 2v2M13 20v2"/></svg></button>
+        <button class="top-donation-icon" type="button" data-open-support aria-label="Solana donation" title="Solana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-3 3H2l3-3ZM5 14h14l-3 3H2l3-3Z"/></svg></button>
+        <button class="top-donation-icon" type="button" data-open-support aria-label="USDT donation" title="USDT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M12 5v14M7 9h10M8 19h8"/></svg></button>
+        <a class="top-donation-icon" href="https://buymeacoffee.com/ask.a.stranger?new=1" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 10h2a2 2 0 0 1 0 4h-2M7 4c0 1 1 1 1 2M12 4c0 1 1 1 1 2"/></svg></a>
+        <button class="top-support-button" type="button" data-open-support><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.6 4.6 0 0 1 8.8-1.7 4.6 4.6 0 0 1 8.8 1.7Z"/></svg><span>Support us</span></button>
+      </div>
       <button class="icon-button" id="privacyButton" aria-label="Privacy information" title="Privacy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
       </button>
@@ -47,6 +49,12 @@
         <p class="intro-copy">A question from someone you'll never meet.<br>An honest answer from someone they'll never know.</p>
       </section>
 
+
+      <nav class="tabs" aria-label="Main navigation">
+        <button class="tab active" data-view="discover"><span class="tab-icon">◉</span> Questions</button>
+        <button class="tab" data-view="mine"><span class="tab-icon">▤</span> Answers</button>
+        <button class="tab" data-view="ask"><span class="tab-icon">＋</span> Ask</button>
+      </nav>
 
       <section class="view active" id="discoverView">
         <div class="section-heading">
