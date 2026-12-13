@@ -26,7 +26,7 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="/" aria-label="Ask A Stranger home">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <svg class="brand-mark-svg" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#brand-mark"></use></svg>
         <span>ask a stranger<span class="brand-period">.</span></span>
       </a>
       <span class="christmas-sticker" aria-label="Merry Christmas">
@@ -35,9 +35,9 @@
         <img src="/assets/christmas-gift.svg" alt="" width="18" height="18" loading="lazy">
       </span>
       <div class="top-note"><span class="status-dot"></span> A little more human, anonymously</div>
-      <button class="top-donate-button" type="button" data-open-support>Support</button>
+      <button class="top-donate-button" type="button" data-open-support><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#heart"></use></svg><span>Support</span></button>
       <button class="icon-button" id="privacyButton" aria-label="Privacy information" title="Privacy">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#shield-check"></use></svg>
       </button>
     </header>
 
@@ -48,7 +48,7 @@
         <strong>Merry Christmas from all of us at Ask A Stranger!</strong>
         <span>Keeping our little corner of the internet online takes real server resources. If you enjoy being here, please consider supporting the running costs.</span>
       </div>
-      <button class="christmas-support" type="button" data-open-support>Help keep us online <span aria-hidden="true">↗</span></button>
+      <button class="christmas-support" type="button" data-open-support>Help keep us online <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#external-link"></use></svg></button>
     </section>
 
     <main>
@@ -60,9 +60,9 @@
 
 
       <nav class="tabs" aria-label="Main navigation">
-        <button class="tab active" data-view="discover"><span class="tab-icon">◉</span> Questions</button>
-        <button class="tab" data-view="mine"><span class="tab-icon">▤</span> Answers</button>
-        <button class="tab" data-view="ask"><span class="tab-icon">＋</span> Ask</button>
+        <button class="tab active" data-view="discover"><svg class="ui-icon tab-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#questions"></use></svg> Questions</button>
+        <button class="tab" data-view="mine"><svg class="ui-icon tab-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#answers"></use></svg> Answers</button>
+        <button class="tab" data-view="ask"><svg class="ui-icon tab-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plus"></use></svg> Ask</button>
       </nav>
 
       <section class="view active" id="discoverView">
@@ -71,17 +71,17 @@
           <span class="counter" id="questionCounter">A question at a time</span>
         </div>
         <article class="question-card" id="questionCard">
-          <div class="card-topline"><span class="anonymous-label"><span class="tiny-spark">✳</span> FROM A STRANGER</span></div>
+          <div class="card-topline"><span class="anonymous-label"><svg class="ui-icon tiny-spark" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sparkle"></use></svg> FROM A STRANGER</span></div>
           <div class="question-content" id="questionText">Finding a question for you…</div>
-          <div class="card-footer"><span class="card-hint">No names. No context. Just the question.</span><span class="card-decoration">“ ”</span><button class="share-question-button" id="shareQuestionButton" type="button" disabled aria-label="Share this question">↗ <span>Share question</span></button></div>
+          <div class="card-footer"><span class="card-hint">No names. No context. Just the question.</span><span class="card-decoration">“ ”</span><button class="share-question-button" id="shareQuestionButton" type="button" disabled aria-label="Share this question"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#share"></use></svg> <span>Share question</span></button></div>
         </article>
         <div class="answer-area" id="answerArea">
           <label class="sr-only" for="answerInput">Your answer</label>
           <textarea id="answerInput" maxlength="1200" placeholder="Say what you really think…" rows="3"></textarea>
           <div class="answer-meta"><span id="answerCount">0 / 1,200</span><span>Your answer stays anonymous.</span></div>
-          <div class="action-row"><button class="button button-quiet" id="previousButton" disabled><span>←</span> Previous</button><div class="action-group"><button class="button button-quiet" id="skipButton">Next <span>→</span></button><button class="button button-primary" id="answerButton">Send answer <span>→</span></button></div></div>
+          <div class="action-row"><button class="button button-quiet" id="previousButton" disabled><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-left"></use></svg> Previous</button><div class="action-group"><button class="button button-quiet" id="skipButton">Next <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></button><button class="button button-primary" id="answerButton">Send answer <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></button></div></div>
         </div>
-        <div class="empty-state hidden" id="emptyDiscover"><span class="empty-icon">✳</span><h3>That's all for now.</h3><p>You've reached the end of the question box. Come back soon for another perspective.</p><div class="empty-actions"><button class="button button-quiet" id="emptyPreviousButton" hidden>← Previous question</button><button class="button button-outline" id="refreshButton">Try again</button></div></div>
+        <div class="empty-state hidden" id="emptyDiscover"><span class="empty-icon"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sparkle"></use></svg></span><h3>That's all for now.</h3><p>You've reached the end of the question box. Come back soon for another perspective.</p><div class="empty-actions"><button class="button button-quiet" id="emptyPreviousButton" hidden><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-left"></use></svg> Previous question</button><button class="button button-outline" id="refreshButton"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg> Try again</button></div></div>
       </section>
 
       <section class="view" id="askView">
@@ -90,67 +90,67 @@
           <label class="field-label" for="questionInput">YOUR QUESTION</label>
           <textarea id="questionInput" maxlength="280" rows="4" placeholder="What have you always wanted to ask someone you don't know?"></textarea>
           <div class="field-bottom"><span id="questionCount">0 / 280</span><span>Keep it curious. Keep it kind.</span></div>
-          <div class="form-foot"><p><span class="lock-icon">⌑</span> Your question is shown without your identity.</p><button class="button button-primary" id="publishButton" aria-label="Send question" title="Send question"><svg class="paper-jet-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 10.8 13.2"/><path d="m21.5 2.5-6.8 19-3.9-8.3-8.3-3.9 19-6.8Z"/></svg></button></div>
+          <div class="form-foot"><p><svg class="ui-icon lock-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#lock"></use></svg> Your question is shown without your identity.</p><button class="button button-primary" id="publishButton" aria-label="Send question" title="Send question"><svg class="paper-jet-icon ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#send"></use></svg></button></div>
         </div>
         <p class="fine-print">By publishing, you agree not to share personal information, threats, hate or harmful content.</p>
       </section>
 
       <section class="view" id="mineView">
-        <div class="section-heading"><div><p class="eyebrow small">HEAR FROM STRANGERS</p><h2>Answers to your questions</h2></div><button class="text-button" id="askFromMine">＋ Ask something</button></div>
+        <div class="section-heading"><div><p class="eyebrow small">HEAR FROM STRANGERS</p><h2>Answers to your questions</h2></div><button class="text-button" id="askFromMine"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plus"></use></svg> Ask something</button></div>
         <div id="myQuestions" class="my-questions"><div class="loading-line">Loading your questions…</div></div>
       </section>
     </main>
 
-    <footer><span>ASK A STRANGER<span class="brand-period">.</span></span><span>Just people. Just questions.</span><button class="footer-link support-link" id="supportButton" type="button">♡ Support the app</button><a id="reportLink" class="footer-link" href="/privacy.html">Privacy &amp; safety</a></footer>
+    <footer><span>ASK A STRANGER<span class="brand-period">.</span></span><span>Just people. Just questions.</span><button class="footer-link support-link" id="supportButton" type="button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#heart"></use></svg> Support the app</button><a id="reportLink" class="footer-link" href="/privacy.html">Privacy &amp; safety</a></footer>
   </div>
 
   <dialog id="shareDialog" class="modal share-modal" aria-labelledby="shareTitle">
-    <div class="modal-head"><div><p class="eyebrow small">TAKE THE QUESTION WITH YOU</p><h2 id="shareTitle">Share this question.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div>
+    <div class="modal-head"><div><p class="eyebrow small">TAKE THE QUESTION WITH YOU</p><h2 id="shareTitle">Share this question.</h2></div><button class="icon-button close-dialog" aria-label="Close"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button></div>
     <p class="share-description">Create a branded image of this question, then share it with your friends.</p>
-    <button class="button button-primary share-main-action" id="nativeShareButton">↗ Share image</button>
-    <button class="button button-outline share-main-action" id="downloadShareButton">↓ Save image</button>
+    <button class="button button-primary share-main-action" id="nativeShareButton"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#share"></use></svg> Share image</button>
+    <button class="button button-outline share-main-action" id="downloadShareButton"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#download"></use></svg> Save image</button>
     <p class="share-note" id="shareNote">On supported phones, Share image opens your system share sheet. Choose Instagram, X, Facebook, Reddit or another compatible app.</p>
     <div class="share-platforms" aria-label="More sharing options">
-      <button type="button" data-share-platform="x">X <span>↗</span></button>
-      <button type="button" data-share-platform="facebook">Facebook <span>↗</span></button>
-      <button type="button" data-share-platform="reddit">Reddit <span>↗</span></button>
-      <button type="button" data-share-platform="instagram">Instagram <span>↗</span></button>
+      <button type="button" data-share-platform="x"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#social-x"></use></svg> X</button>
+      <button type="button" data-share-platform="facebook"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#social-facebook"></use></svg> Facebook</button>
+      <button type="button" data-share-platform="reddit"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#social-reddit"></use></svg> Reddit</button>
+      <button type="button" data-share-platform="instagram"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#social-instagram"></use></svg> Instagram</button>
     </div>
     <p class="share-footnote">Social websites generally don't let a webpage attach an image to their post composer. For X, Facebook and Reddit, the image is saved first so you can attach it to your post. Instagram sharing uses your phone's share sheet when supported.</p>
   </dialog>
   <dialog id="supportDialog" class="modal support-modal" aria-labelledby="supportTitle">
-    <div class="modal-head"><div><p class="eyebrow small">KEEP THIS SPACE OPEN</p><h2 id="supportTitle">Help keep it running.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div>
+    <div class="modal-head"><div><p class="eyebrow small">KEEP THIS SPACE OPEN</p><h2 id="supportTitle">Help keep it running.</h2></div><button class="icon-button close-dialog" aria-label="Close"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button></div>
     <p class="support-intro">Ask A Stranger is free to use. Your contribution helps cover the costs of keeping this space online. Every contribution is voluntary and appreciated.</p>
     <section class="checkout-feature" aria-label="Hosted contribution checkout">
       <div class="checkout-feature-copy">
-        <span class="donation-label"><img class="donation-brand-icon" src="https://cdn.simpleicons.org/buymeacoffee" alt="" loading="lazy" referrerpolicy="no-referrer"> BUY ME A COFFEE</span>
+        <span class="donation-label"><svg class="donation-brand-icon brand-bmc" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#buymeacoffee"></use></svg> BUY ME A COFFEE</span>
         <h3>Make a contribution</h3>
         <p>Continue to our hosted checkout, choose an amount and complete your contribution there.</p>
       </div>
-      <a class="button button-primary checkout-button" href="https://buymeacoffee.com/ask.a.stranger?new=1" target="_blank" rel="noopener noreferrer">Continue to checkout <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary checkout-button" href="https://buymeacoffee.com/ask.a.stranger?new=1" target="_blank" rel="noopener noreferrer">Continue to checkout <svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg></a>
     </section>
     <div class="donation-method">
-      <div><span class="donation-label"><img class="donation-brand-icon" src="https://cdn.simpleicons.org/bitcoin" alt="Bitcoin" loading="lazy" referrerpolicy="no-referrer"> BITCOIN · BTC</span><code class="donation-address">bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9</code></div>
-      <button class="button button-outline donation-copy" type="button" data-copy-donation="bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9">Copy address</button>
+      <div><span class="donation-label"><svg class="donation-brand-icon brand-bitcoin" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bitcoin"></use></svg> BITCOIN · BTC</span><code class="donation-address">bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9</code></div>
+      <button class="button button-outline donation-copy" type="button" data-copy-donation="bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"></use></svg> Copy address</button>
     </div>
     <div class="donation-method">
-      <div><span class="donation-label"><img class="donation-brand-icon" src="https://cdn.simpleicons.org/solana" alt="Solana" loading="lazy" referrerpolicy="no-referrer"> SOLANA · SOL</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
-      <button class="button button-outline donation-copy" type="button" data-copy-donation="CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK">Copy address</button>
+      <div><span class="donation-label"><svg class="donation-brand-icon brand-solana" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#solana"></use></svg> SOLANA · SOL</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
+      <button class="button button-outline donation-copy" type="button" data-copy-donation="CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"></use></svg> Copy address</button>
     </div>
     <div class="donation-method">
-      <div><span class="donation-label"><img class="donation-brand-icon" src="https://cdn.simpleicons.org/tether" alt="Tether" loading="lazy" referrerpolicy="no-referrer"> USDT · SOLANA NETWORK</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
-      <button class="button button-outline donation-copy" type="button" data-copy-donation="CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK">Copy address</button>
+      <div><span class="donation-label"><svg class="donation-brand-icon brand-tether" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#tether"></use></svg> USDT · SOLANA NETWORK</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
+      <button class="button button-outline donation-copy" type="button" data-copy-donation="CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#copy"></use></svg> Copy address</button>
       <p class="donation-warning">Only send USDT using the Solana network to this address. Do not send USDT over another network.</p>
     </div>
     <p class="support-footnote">Please double-check the network and address in your wallet before confirming a transfer. Donations are voluntary and are not required to use the app.</p>
   </dialog>
   <dialog id="answersDialog" class="modal">
-    <div class="modal-head"><div><p class="eyebrow small">STRANGERS RESPONDED</p><h2>Your answers</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div>
+    <div class="modal-head"><div><p class="eyebrow small">STRANGERS RESPONDED</p><h2>Your answers</h2></div><button class="icon-button close-dialog" aria-label="Close"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button></div>
     <p class="modal-question" id="modalQuestion"></p>
     <div id="answerList" class="answer-list"></div>
   </dialog>
   <dialog id="infoDialog" class="modal info-modal">
-    <div class="modal-head"><div><p class="eyebrow small">A PROMISE TO YOU</p><h2>Strangers stay strangers.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div>
+    <div class="modal-head"><div><p class="eyebrow small">A PROMISE TO YOU</p><h2>Strangers stay strangers.</h2></div><button class="icon-button close-dialog" aria-label="Close"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg></button></div>
     <div class="privacy-copy"><p>Questions and answers are shown without names, profiles or locations. We don't provide messaging, follows or ways to contact another participant.</p><p>Your anonymous session is stored in this browser. Clearing site data or switching devices may mean you cannot access questions you previously published.</p><p>Please don't include names, phone numbers, addresses or other personal details in questions or answers. You can report content that feels unsafe.</p></div>
   </dialog>
 
@@ -159,7 +159,7 @@
     <p class="privacy-copy">Ask A Stranger is intended only for people aged 18 or older. The service contains anonymous user-submitted questions and answers, which may include sensitive or upsetting topics.</p>
     <label class="age-confirm"><input type="checkbox" id="ageConfirm"> I confirm that I am at least 18 years old.</label>
     <p class="age-error" id="ageError" role="alert"></p>
-    <button class="button button-primary" id="ageContinue" disabled>Continue <span>→</span></button>
+    <button class="button button-primary" id="ageContinue" disabled>Continue <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></button>
     <p class="age-links">By continuing, you agree to our <a href="/terms.html">Terms</a> and acknowledge our <a href="/privacy.html">Privacy Policy</a>.</p>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

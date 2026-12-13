@@ -215,7 +215,7 @@ async function loadMine(){
   try{
     const data=await api("/my/questions");
     if(!data.questions.length){
-      $("myQuestions").innerHTML='<div class="answers-empty"><span class="empty-icon">✳</span><h3>Your answers will appear here.</h3><p>When strangers respond to a question you have asked, you can read their anonymous replies here.</p><button class="button button-outline" id="askFirstQuestion">＋ Ask your first question</button></div>';
+      $("myQuestions").innerHTML='<div class="answers-empty"><span class="empty-icon"><svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#sparkle"></use></svg></span><h3>Your answers will appear here.</h3><p>When strangers respond to a question you have asked, you can read their anonymous replies here.</p><button class="button button-outline" id="askFirstQuestion"><svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#plus"></use></svg> Ask your first question</button></div>';
       $("askFirstQuestion").addEventListener("click",()=>showView("ask"));return;
     }
     $("myQuestions").replaceChildren(...data.questions.map(q=>{
@@ -224,7 +224,7 @@ async function loadMine(){
       const text=document.createElement("span");text.className="my-question-text";text.textContent=q.text;
       const meta=document.createElement("span");meta.className="my-question-meta";meta.textContent=q.answer_count+" "+(q.answer_count===1?"answer":"answers");
       left.append(text,meta);
-      const arrow=document.createElement("span");arrow.className="my-question-arrow";arrow.textContent="→";
+      const arrow=document.createElement("span");arrow.className="my-question-arrow";arrow.innerHTML='<svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>';
       button.append(left,arrow);button.addEventListener("click",()=>openAnswers(q));return button;
     }));
   }catch(e){$("myQuestions").innerHTML='<div class="no-questions">Could not load your questions. Please try again.</div>';toast(e.message);}
@@ -237,7 +237,7 @@ async function openAnswers(q){
     const data=await api("/my/questions/"+encodeURIComponent(q.id)+"/answers");
     $("answerList").replaceChildren();
     if(!data.answers.length){
-      $("answerList").innerHTML='<div class="answers-empty compact"><span class="empty-icon">✳</span><h3>No answers just yet</h3><p>Your question is waiting for a stranger. Check back soon.</p></div>';return;
+      $("answerList").innerHTML='<div class="answers-empty compact"><span class="empty-icon"><svg class="ui-icon" aria-hidden="true"><use href="/assets/icons.svg#sparkle"></use></svg></span><h3>No answers just yet</h3><p>Your question is waiting for a stranger. Check back soon.</p></div>';return;
     }
     const heading=document.createElement("p");heading.className="answers-count";heading.textContent=data.answers.length+" anonymous "+(data.answers.length===1?"response":"responses");$("answerList").append(heading);
     data.answers.forEach(a=>{
