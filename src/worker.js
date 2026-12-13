@@ -1,7 +1,46 @@
 const COOKIE = "aas_session";
 const DAY = 86400;
 const MAX_BODY = 8192;
+const DISCOVERY_CACHE_TTL_MS = 2500;
+const discoveryCache = new Map();
+const discoveryInflight = new Map();
 let lastCleanupAt = 0;
+
+function invalidateDiscovery(id){
+  discoveryCache.delete(id);
+}
+async function discoverQuestion(env,id){
+  const now=Date.now();
+  const cached=discoveryCache.get(id);
+  if(cached && cached.expiresAt>now) return cached.question;
+  if(cached) discoveryCache.delete(id);
+  if(discoveryInflight.has(id)) return discoveryInflight.get(id);
+  const pending=(async()=>{
+    const pivot=uuid();
+    const query=(operator)=>env.DB.prepare(`SELECT q.id,q.text FROM questions q
+      WHERE q.status='active' AND q.owner_id<>?
+      AND NOT EXISTS(SELECT 1 FROM answers a WHERE a.question_id=q.id AND a.answerer_id=?)
+      AND NOT EXISTS(SELECT 1 FROM skips sk WHERE sk.question_id=q.id AND sk.participant_id=?)
+      AND q.id ${operator} ?
+      ORDER BY q.id LIMIT 1`).bind(id,id,id,pivot);
+    return await query(">=").first() || await query("<").first() || null;
+  })();
+  discoveryInflight.set(id,pending);
+  try{
+    const question=await pending;
+    const expiresAt=Date.now()+DISCOVERY_CACHE_TTL_MS;
+    if(discoveryCache.size>=1000){
+      for(const [key,value] of discoveryCache){
+        if(value.expiresAt<=Date.now()) discoveryCache.delete(key);
+      }
+      while(discoveryCache.size>=1500) discoveryCache.delete(discoveryCache.keys().next().value);
+    }
+    discoveryCache.set(id,{question,expiresAt});
+    return question;
+  }finally{
+    if(discoveryInflight.get(id)===pending) discoveryInflight.delete(id);
+  }
+}
 
 function json(data, status=200, headers={}) {
   return new Response(JSON.stringify(data), {status, headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
@@ -74,17 +113,10 @@ async function handleApi(request,env){
     const age=await env.DB.prepare("SELECT age_verified_at FROM participants WHERE id=?").bind(id).first();
     if(!age?.age_verified_at) return withCookie(json({error:"Please confirm that you are at least 18 to use Ask A Stranger.",code:"AGE_VERIFICATION_REQUIRED"},403),s);
     if(path==="/api/questions/next" && method==="GET"){
-      // UUIDs are uniformly random; choose a random pivot and seek forward, wrapping once.
-      // This avoids sorting the entire eligible question pool with ORDER BY random().
-      const pivot=uuid();
-      const query=(operator)=>env.DB.prepare(`SELECT q.id,q.text FROM questions q
-        WHERE q.status='active' AND q.owner_id<>?
-        AND NOT EXISTS(SELECT 1 FROM answers a WHERE a.question_id=q.id AND a.answerer_id=?)
-        AND NOT EXISTS(SELECT 1 FROM skips sk WHERE sk.question_id=q.id AND sk.participant_id=?)
-        AND q.id ${operator} ?
-        ORDER BY q.id LIMIT 1`).bind(id,id,id,pivot);
-      const q=await query(">=").first() || await query("<").first();
-      return withCookie(json({question:q||null}),s);
+      // A tiny isolate-local cache collapses refresh bursts for the same session.
+      // The short TTL keeps the feed fresh; SQL indexes do the heavy lifting.
+      const q=await discoverQuestion(env,id);
+      return withCookie(json({question:q}),s);
     }
     if(path==="/api/questions" && method==="POST"){
       const data=await body(request), text=String(data.text||"").trim();
@@ -96,6 +128,7 @@ async function handleApi(request,env){
     if(path==="/api/questions/skip" && method==="POST"){
       const data=await body(request);if(!data.questionId)return json({error:"Question is required."},400);if(!await rateLimit(env,id,"skip",120))return json({error:"Please slow down before skipping more questions."},429);
       await env.DB.prepare("INSERT OR IGNORE INTO skips (participant_id,question_id,skipped_at) VALUES (?,?,datetime('now'))").bind(id,data.questionId).run();
+      invalidateDiscovery(id);
       return withCookie(json({ok:true}),s);
     }
     if(path==="/api/answers" && method==="POST"){
@@ -107,6 +140,7 @@ async function handleApi(request,env){
       if(!await rateLimit(env,id,"answer_short",10,600) || !await rateLimit(env,id,"answer",40))return json({error:"Answer limit reached. Please wait before answering again."},429);
       try{await env.DB.prepare("INSERT INTO answers (id,question_id,answerer_id,text,created_at) VALUES (?,?,?,?,datetime('now'))").bind(uuid(),qid,id,text).run();}
       catch(e){if(String(e).includes("UNIQUE"))return json({error:"You've already answered this question."},409);throw e;}
+      invalidateDiscovery(id);
       return withCookie(json({ok:true}),s);
     }
     if(path==="/api/my/questions" && method==="GET"){
