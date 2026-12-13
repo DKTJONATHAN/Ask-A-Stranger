@@ -170,3 +170,30 @@
 @media(max-width:380px){
  .topbar-tabs .tab{gap:5px;font-size:10px}
 }
+
+
+/* Compact donation shortcuts in the header */
+.topbar{gap:14px}
+.top-donation-icons{display:flex;align-items:center;gap:6px;margin-left:auto}
+.top-donation-icon{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--green);cursor:pointer;text-decoration:none;transition:background .18s,border-color .18s}
+.top-donation-icon svg,.top-support-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.top-donation-icon:hover,.top-support-button:hover{background:var(--green-pale);border-color:#cbd8ca}
+.top-support-button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid #d8e1d6;border-radius:20px;background:#f8faf6;color:var(--green-dark);font:650 10px var(--sans);white-space:nowrap;cursor:pointer}
+.top-support-button svg{width:15px;height:15px}
+@media(max-width:760px){
+ .topbar{height:72px;min-height:72px;flex-wrap:nowrap;padding:0;border-bottom:1px solid var(--line)}
+ .topbar .brand{margin-right:0}
+ .topbar .top-note{display:none}
+ .top-donation-icons{gap:4px}
+ .top-donation-icon{width:29px;height:29px}
+ .top-support-button{width:33px;height:33px;min-height:33px;padding:0;justify-content:center}
+ .top-support-button span{display:none}
+ .top-support-button svg{width:17px;height:17px}
+ .intro{padding-top:48px}
+}
+@media(max-width:420px){
+ .topbar{gap:8px}
+ .top-donation-icons{gap:3px}
+ .top-donation-icon{width:27px;height:27px}
+ .top-donation-icon svg{width:14px;height:14px}
+}
