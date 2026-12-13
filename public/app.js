@@ -139,6 +139,18 @@ async function saveQuestionImage(){
   setTimeout(()=>URL.revokeObjectURL(url),30000);
   return blob;
 }
+$("supportButton").addEventListener("click",()=>$("supportDialog").showModal());
+document.querySelectorAll("[data-copy-donation]").forEach(button=>button.addEventListener("click",async()=>{
+  const value=button.dataset.copyDonation;
+  try{
+    if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(value);
+    else{
+      const field=document.createElement("textarea");field.value=value;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();
+      const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Copy is unavailable in this browser.");
+    }
+    toast("Copied to clipboard.");
+  }catch(e){toast("Copy failed. Press and hold the address to copy it.");}
+}));
 $("shareQuestionButton").addEventListener("click",()=>{
   if(!state.question)return;
   shareBlobPromise=null;

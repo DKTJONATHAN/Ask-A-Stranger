@@ -84,7 +84,7 @@
       </section>
     </main>
 
-    <footer><span>ASK A STRANGER<span class="brand-period">.</span></span><span>Just people. Just questions.</span><a id="reportLink" class="footer-link" href="/privacy.html">Privacy &amp; safety</a></footer>
+    <footer><span>ASK A STRANGER<span class="brand-period">.</span></span><span>Just people. Just questions.</span><button class="footer-link support-link" id="supportButton" type="button">♡ Support the app</button><a id="reportLink" class="footer-link" href="/privacy.html">Privacy &amp; safety</a></footer>
   </div>
 
   <dialog id="shareDialog" class="modal share-modal" aria-labelledby="shareTitle">
@@ -100,6 +100,28 @@
       <button type="button" data-share-platform="instagram">Instagram <span>↗</span></button>
     </div>
     <p class="share-footnote">Social websites generally don't let a webpage attach an image to their post composer. For X, Facebook and Reddit, the image is saved first so you can attach it to your post. Instagram sharing uses your phone's share sheet when supported.</p>
+  </dialog>
+  <dialog id="supportDialog" class="modal support-modal" aria-labelledby="supportTitle">
+    <div class="modal-head"><div><p class="eyebrow small">KEEP THIS SPACE OPEN</p><h2 id="supportTitle">Help keep it running.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div>
+    <p class="support-intro">Ask A Stranger is free to use. If you enjoy this little corner of the internet, you can voluntarily help with the costs of keeping it online. Every contribution is appreciated; there's no pressure.</p>
+    <div class="donation-method">
+      <div><span class="donation-label">BITCOIN · BTC</span><code class="donation-address">bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9</code></div>
+      <button class="button button-outline donation-copy" type="button" data-copy-donation="bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9">Copy address</button>
+    </div>
+    <div class="donation-method">
+      <div><span class="donation-label">SOLANA · SOL</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
+      <button class="button button-outline donation-copy" type="button" data-copy-donation="CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK">Copy address</button>
+    </div>
+    <div class="donation-method">
+      <div><span class="donation-label">USDT · SOLANA NETWORK</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
+      <button class="button button-outline donation-copy" type="button" data-copy-donation="CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK">Copy address</button>
+      <p class="donation-warning">Only send USDT using the Solana network to this address. Do not send USDT over another network.</p>
+    </div>
+    <div class="donation-method">
+      <div><span class="donation-label">PAYPAL</span><code class="donation-address">jonathanmwaniki07@gmail.com</code></div>
+      <button class="button button-outline donation-copy" type="button" data-copy-donation="jonathanmwaniki07@gmail.com">Copy email</button>
+    </div>
+    <p class="support-footnote">Please double-check the network and address in your wallet before confirming a transfer. Donations are voluntary and are not required to use the app.</p>
   </dialog>
   <dialog id="answersDialog" class="modal">
     <div class="modal-head"><div><p class="eyebrow small">STRANGERS RESPONDED</p><h2>Your answers</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div>

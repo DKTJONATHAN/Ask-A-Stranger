@@ -12,6 +12,11 @@ assert.equal(new Set(ids).size, ids.length, "HTML contains duplicate IDs");
 for (const id of ["discoverView","askView","mineView","previousButton","emptyPreviousButton","skipButton","answerButton","publishButton","myQuestions"]) {
   assert.ok(ids.includes(id), `Missing required UI element: ${id}`);
 }
+assert.ok(html.includes('id="supportButton"'), "Community support button is missing");
+assert.ok(html.includes('id="supportDialog"'), "Donation dialog is missing");
+for (const key of ["bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9","CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK","jonathanmwaniki07@gmail.com"]) assert.ok(html.includes(key), `Missing donation detail: ${key}`);
+assert.ok(html.includes("USDT using the Solana network"), "USDT network warning is missing");
+assert.ok(app.includes("[data-copy-donation]"), "Donation copy handlers are missing");
 assert.ok(app.includes('api("/questions/next")'), "Question discovery API call is missing");
 assert.ok(app.includes('api("/questions/skip"'), "Skip API call is missing");
 assert.ok(app.includes('renderQuestion(state.history.pop())'), "Previous-question history is missing");

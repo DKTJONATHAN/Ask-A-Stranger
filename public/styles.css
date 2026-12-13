@@ -134,3 +134,18 @@
 .share-platforms button span{color:var(--green)}
 .share-footnote{font-size:10px;line-height:1.6;color:var(--muted);margin:14px 0 0}
 @media(max-width:520px){.card-footer{flex-wrap:wrap;gap:10px}.share-question-button{margin-left:auto}.share-modal{padding:20px}}
+
+
+/* Voluntary community support dialog */
+.support-link{border:0;background:transparent;color:var(--green);font:650 11px var(--sans);cursor:pointer;padding:6px 2px}
+.support-link:hover{text-decoration:underline}
+.support-modal{width:min(94vw,540px);max-width:540px;max-height:min(86vh,780px);overflow:auto}
+.support-intro{font-size:13px;line-height:1.75;color:var(--muted);margin:16px 0 18px}
+.donation-method{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.donation-method>div{min-width:0;display:grid;gap:7px}
+.donation-label{font:700 9px var(--sans);letter-spacing:1.35px;color:var(--green)}
+.donation-address{font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.donation-copy{font-size:10px;padding:10px 12px;white-space:nowrap}
+.donation-warning{grid-column:1/-1;margin:0;color:#865b2d;background:#f8f1e6;padding:9px 11px;border-radius:5px;font-size:10px;line-height:1.55}
+.support-footnote{border-top:1px solid var(--line);padding-top:13px;margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
+@media(max-width:520px){.support-modal{padding:19px}.donation-method{grid-template-columns:minmax(0,1fr);gap:9px}.donation-copy{justify-self:start}.support-link{font-size:10px}}
