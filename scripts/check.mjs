@@ -55,4 +55,4 @@ assert.ok(staticButtons.length > 0, "Expected static buttons");
 for (const button of staticButtons) assert.ok(button.includes("<svg"), `Button is missing an SVG icon: ${button.slice(0,100)}`);
 assert.ok(html.includes('href="/assets/icons.svg#external-link"'), "Checkout link must use a local SVG icon");
 assert.ok(!/[←→↗↓＋♡◉▤✳⌑×]/u.test(html), "Unicode pictograms must not be used as interface icons");
-assert.ok(js.includes('id="askFirstQuestion"><svg'), "Dynamically generated ask button must use SVG");
+assert.ok(app.includes('id="askFirstQuestion"><svg'), "Dynamically generated ask button must use SVG");
