@@ -24,7 +24,7 @@ assert.ok(app.includes('api("/questions/next")'), "Question discovery API call i
 assert.ok(app.includes('api("/questions/skip"'), "Skip API call is missing");
 assert.ok(app.includes('renderQuestion(state.history.pop())'), "Previous-question history is missing");
 assert.ok(worker.includes("AND NOT EXISTS(SELECT 1 FROM skips sk WHERE sk.question_id=q.id AND sk.participant_id=?)"), "Permanent skip exclusion is missing");
-assert.ok(worker.includes("ORDER BY CASE WHEN q.id>=? THEN 0 ELSE 1 END, q.id"), "Single-query wrap-around question selection is missing");
+assert.ok(worker.includes("ORDER BY q.id LIMIT 1"), "Indexed question selection is missing");
 assert.ok(worker.includes("payload===id+\"~adult-v1\""), "Signed age-verification session claim is missing");
 assert.ok(worker.includes("if(session.fresh)"), "Existing sessions must not repeat participant inserts");
 assert.ok(worker.includes("if(!s.ageVerified)"), "Verified sessions must bypass repeated age lookups");
