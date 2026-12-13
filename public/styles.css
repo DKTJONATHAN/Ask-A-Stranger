@@ -205,3 +205,11 @@
 .donation-label{display:flex;align-items:center;gap:8px}
 .donation-brand-icon{width:20px;height:20px;object-fit:contain;flex:none}
 @media(max-width:520px){.top-donate-button{min-height:33px;padding:0 11px;font-size:10px}.donation-brand-icon{width:19px;height:19px}}
+
+.checkout-feature{display:grid;gap:15px;padding:19px;margin:18px 0 8px;background:var(--green-pale);border:1px solid #dce6dc;border-radius:6px}
+.checkout-feature-copy{display:grid;gap:8px}
+.checkout-feature h3{font:700 19px var(--display);letter-spacing:-.5px;margin:0;color:var(--ink)}
+.checkout-feature p{font-size:12px;line-height:1.65;color:var(--muted);margin:0;max-width:390px}
+.checkout-button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:45px;text-decoration:none;text-align:center}
+.checkout-button span{margin:0;font-size:15px}
+@media(max-width:520px){.checkout-feature{padding:16px}.checkout-button{width:100%}}
