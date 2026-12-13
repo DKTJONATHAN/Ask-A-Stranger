@@ -247,3 +247,23 @@
  .christmas-message-copy span{font-size:9px}
  .christmas-support{margin-left:48px}
 }
+
+/* Consistent self-hosted SVG icon system */
+.ui-icon{width:16px;height:16px;display:inline-block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.brand-mark-svg{width:29px;height:29px;color:var(--green);flex:none}
+.tab-icon{width:16px;height:16px;margin-right:6px}
+.tiny-spark{width:12px;height:12px;margin-right:5px;color:#c88e6e}
+.lock-icon{width:14px;height:14px;margin-right:5px;color:var(--green)}
+.paper-jet-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.button>.ui-icon{margin-left:10px}
+.button-quiet>.ui-icon:first-child,.text-button>.ui-icon:first-child,.footer-link>.ui-icon:first-child{margin:0 7px 0 0}
+.top-donate-button{display:inline-flex;align-items:center;gap:7px}
+.top-donate-button .ui-icon{width:14px;height:14px}
+.christmas-support .ui-icon{margin-left:8px;width:14px;height:14px}
+.share-question-button,.share-platforms button,.text-button,.footer-link{display:inline-flex;align-items:center;gap:7px}
+.share-question-button .ui-icon{width:15px;height:15px}
+.share-platforms button .ui-icon{width:16px;height:16px}
+.icon-button .ui-icon{width:17px;height:17px}
+.donation-brand-icon{width:21px;height:21px;display:inline-block;flex:none;object-fit:contain;stroke:none}
+.donation-brand-icon use{stroke:none}
+.donation-copy>.ui-icon{margin:0 7px 0 0;width:14px;height:14px}
