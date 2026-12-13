@@ -51,20 +51,31 @@ async function hmac(value, secret){
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
   return b64(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(value)));
 }
+async function signedSessionCookie(id,ageVerified,secret){
+  const payload=ageVerified?id+"~adult-v1":id;
+  return COOKIE+"="+encodeURIComponent(payload+"."+await hmac(payload,secret))+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+(DAY*365);
+}
 async function sessionId(request, env){
   const cookie=request.headers.get("Cookie")||"";
   const match=cookie.match(new RegExp("(?:^|;\\s*)"+COOKIE+"=([^;]+)"));
   if(match && env.SESSION_SECRET){
-    const [id,sig]=decodeURIComponent(match[1]).split(".");
-    if(id && sig && await hmac(id,env.SESSION_SECRET)===sig) return {id, fresh:false};
+    const token=decodeURIComponent(match[1]);
+    const separator=token.lastIndexOf(".");
+    const payload=token.slice(0,separator), sig=token.slice(separator+1);
+    const id=payload.split("~",1)[0];
+    if(id && sig && await hmac(payload,env.SESSION_SECRET)===sig){
+      return {id,fresh:false,ageVerified:payload===id+"~adult-v1"};
+    }
   }
   const id=uuid();
   if(!env.SESSION_SECRET) throw new Error("SESSION_SECRET is not configured.");
-  return {id,fresh:true, cookie:COOKIE+"="+encodeURIComponent(id+"."+await hmac(id,env.SESSION_SECRET))+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+(DAY*365)};
+  return {id,fresh:true,ageVerified:false,cookie:await signedSessionCookie(id,false,env.SESSION_SECRET)};
 }
 async function participant(request,env){
   const session=await sessionId(request,env);
-  await env.DB.prepare("INSERT OR IGNORE INTO participants (id, created_at) VALUES (?, datetime('now'))").bind(session.id).run();
+  if(session.fresh){
+    await env.DB.prepare("INSERT OR IGNORE INTO participants (id, created_at) VALUES (?, datetime('now'))").bind(session.id).run();
+  }
   return session;
 }
 async function body(request){
@@ -101,17 +112,29 @@ async function handleApi(request,env){
   const url=new URL(request.url), path=url.pathname, method=request.method;
   try{
     if(path==="/api/session" && method==="GET"){
-      const s=await participant(request,env);const row=await env.DB.prepare("SELECT age_verified_at FROM participants WHERE id=?").bind(s.id).first();return withCookie(json({ok:true,anonymous:true,ageVerified:!!row?.age_verified_at}),s);
+      const s=await participant(request,env);
+      if(!s.ageVerified){
+        const row=await env.DB.prepare("SELECT age_verified_at FROM participants WHERE id=?").bind(s.id).first();
+        s.ageVerified=!!row?.age_verified_at;
+        if(s.ageVerified) s.cookie=await signedSessionCookie(s.id,true,env.SESSION_SECRET);
+      }
+      return withCookie(json({ok:true,anonymous:true,ageVerified:s.ageVerified}),s);
     }
     const s=await participant(request,env), id=s.id;
     if(path==="/api/age-verification" && method==="POST"){
       const data=await body(request);
       if(data.confirmed!==true) return json({error:"You must confirm that you are at least 18."},400);
       await env.DB.prepare("UPDATE participants SET age_verified_at=datetime('now') WHERE id=?").bind(id).run();
+      s.ageVerified=true;
+      s.cookie=await signedSessionCookie(id,true,env.SESSION_SECRET);
       return withCookie(json({ok:true,ageVerified:true}),s);
     }
-    const age=await env.DB.prepare("SELECT age_verified_at FROM participants WHERE id=?").bind(id).first();
-    if(!age?.age_verified_at) return withCookie(json({error:"Please confirm that you are at least 18 to use Ask A Stranger.",code:"AGE_VERIFICATION_REQUIRED"},403),s);
+    if(!s.ageVerified){
+      const age=await env.DB.prepare("SELECT age_verified_at FROM participants WHERE id=?").bind(id).first();
+      if(!age?.age_verified_at) return withCookie(json({error:"Please confirm that you are at least 18 to use Ask A Stranger.",code:"AGE_VERIFICATION_REQUIRED"},403),s);
+      s.ageVerified=true;
+      s.cookie=await signedSessionCookie(id,true,env.SESSION_SECRET);
+    }
     if(path==="/api/questions/next" && method==="GET"){
       // A tiny isolate-local cache collapses refresh bursts for the same session.
       // The short TTL keeps the feed fresh; SQL indexes do the heavy lifting.
