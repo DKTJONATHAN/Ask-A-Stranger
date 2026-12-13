@@ -267,3 +267,10 @@
 .donation-brand-icon{width:21px;height:21px;display:inline-block;flex:none;object-fit:contain;stroke:none}
 .donation-brand-icon use{stroke:none}
 .donation-copy>.ui-icon{margin:0 7px 0 0;width:14px;height:14px}
+
+.donation-brand-icon{fill:currentColor;stroke:none}
+.donation-brand-icon use{fill:currentColor;stroke:none}
+.brand-bitcoin{color:#f7931a}
+.brand-bmc{color:#171717}
+.brand-solana{color:#9945ff}
+.brand-tether{color:#26a17b}
