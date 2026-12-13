@@ -50,7 +50,7 @@ for (const symbol of ["questions","answers","plus","arrow-left","arrow-right","s
 assert.ok(html.includes("/assets/icons.svg#"), "HTML buttons should use the self-hosted SVG sprite");
 assert.ok(app.includes("/assets/icons.svg#arrow-right"), "Dynamic question row arrow must use SVG");
 
-const staticButtons = [...html.matchAll(/<button\\b[\\s\\S]*?<\\/button>/g)].map((match) => match[0]);
+const staticButtons = [...html.matchAll(/<button\b[\s\S]*?<\/button>/g)].map((match) => match[0]);
 assert.ok(staticButtons.length > 0, "Expected static buttons");
 for (const button of staticButtons) assert.ok(button.includes("<svg"), `Button is missing an SVG icon: ${button.slice(0,100)}`);
 assert.ok(html.includes('href="/assets/icons.svg#external-link"'), "Checkout link must use a local SVG icon");
