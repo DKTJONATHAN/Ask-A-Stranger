@@ -17,14 +17,14 @@ async function discoverQuestion(env,id){
   if(discoveryInflight.has(id)) return discoveryInflight.get(id);
   const pending=(async()=>{
     const pivot=uuid();
-    // One D1 query replaces two sequential range queries on cache misses.
-    return await env.DB.prepare(`SELECT q.id,q.text FROM questions q
+    const query=(operator)=>env.DB.prepare(`SELECT q.id,q.text FROM questions q
       WHERE q.status='active' AND q.owner_id<>?
       AND NOT EXISTS(SELECT 1 FROM answers a WHERE a.question_id=q.id AND a.answerer_id=?)
       AND NOT EXISTS(SELECT 1 FROM skips sk WHERE sk.question_id=q.id AND sk.participant_id=?)
-      AND (q.id>=? OR q.id<?)
-      ORDER BY CASE WHEN q.id>=? THEN 0 ELSE 1 END, q.id
-      LIMIT 1`).bind(id,id,id,pivot,pivot,pivot).first() || null;
+      AND q.id ${operator} ?
+      ORDER BY q.id LIMIT 1`).bind(id,id,id,pivot);
+    // Keep the indexed fast path and only scan the wrap-around range if needed.
+    return await query(">=").first() || await query("<").first() || null;
   })();
   discoveryInflight.set(id,pending);
   try{
