@@ -1,7 +1,7 @@
 const COOKIE = "aas_session";
 const DAY = 86400;
 const MAX_BODY = 8192;
-const DISCOVERY_CACHE_TTL_MS = 2500;
+const DISCOVERY_CACHE_TTL_MS = 5000;
 const discoveryCache = new Map();
 const discoveryInflight = new Map();
 let lastCleanupAt = 0;
@@ -17,13 +17,14 @@ async function discoverQuestion(env,id){
   if(discoveryInflight.has(id)) return discoveryInflight.get(id);
   const pending=(async()=>{
     const pivot=uuid();
-    const query=(operator)=>env.DB.prepare(`SELECT q.id,q.text FROM questions q
+    // One D1 query replaces two sequential range queries on cache misses.
+    return await env.DB.prepare(`SELECT q.id,q.text FROM questions q
       WHERE q.status='active' AND q.owner_id<>?
       AND NOT EXISTS(SELECT 1 FROM answers a WHERE a.question_id=q.id AND a.answerer_id=?)
       AND NOT EXISTS(SELECT 1 FROM skips sk WHERE sk.question_id=q.id AND sk.participant_id=?)
-      AND q.id ${operator} ?
-      ORDER BY q.id LIMIT 1`).bind(id,id,id,pivot);
-    return await query(">=").first() || await query("<").first() || null;
+      AND (q.id>=? OR q.id<?)
+      ORDER BY CASE WHEN q.id>=? THEN 0 ELSE 1 END, q.id
+      LIMIT 1`).bind(id,id,id,pivot,pivot,pivot).first() || null;
   })();
   discoveryInflight.set(id,pending);
   try{
