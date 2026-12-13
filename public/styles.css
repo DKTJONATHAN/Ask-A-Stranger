@@ -213,3 +213,37 @@
 .checkout-button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:45px;text-decoration:none;text-align:center}
 .checkout-button span{margin:0;font-size:15px}
 @media(max-width:520px){.checkout-feature{padding:16px}.checkout-button{width:100%}}
+
+/* Seasonal Christmas header treatment — decorative, responsive and motion-free. */
+.christmas-sticker{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid #efc7c7;border-radius:20px;background:linear-gradient(110deg,#fff0e9,#fff8d9 52%,#eaf5e8);color:#a32f35;font-size:10px;font-weight:850;letter-spacing:.15px;white-space:nowrap;box-shadow:0 2px 8px #a33b3210}
+.christmas-sticker img{display:block;object-fit:contain}
+.christmas-ribbon{position:relative;isolation:isolate;display:flex;align-items:center;gap:17px;min-height:88px;margin:13px 0 0;padding:19px 22px 15px;border:1px solid #e8c8b8;border-radius:7px;background:linear-gradient(105deg,#fff4e9 0%,#fffaf0 48%,#eef5e9 100%);box-shadow:0 5px 18px #68402b0c;overflow:hidden}
+.christmas-lights{position:absolute;z-index:-1;left:0;right:0;top:0;height:13px;display:flex;justify-content:space-around;align-items:flex-start;border-top:2px solid #47745a}
+.christmas-lights span{position:relative;display:block;width:7px;height:10px;margin-top:-1px;border-radius:3px 3px 5px 5px;background:#d94b48;box-shadow:0 2px 7px #d94b4870}
+.christmas-lights span:nth-child(3n+2){background:#e5b43f;box-shadow:0 2px 7px #e5b43f70}
+.christmas-lights span:nth-child(3n){background:#4c9466;box-shadow:0 2px 7px #4c946670}
+.christmas-santa{width:46px;height:46px;flex:0 0 auto;object-fit:contain}
+.christmas-message-copy{display:grid;gap:5px;min-width:0;flex:1}
+.christmas-message-copy strong{font:750 14px var(--display);letter-spacing:-.2px;color:#9c3435}
+.christmas-message-copy span{font-size:11px;line-height:1.55;color:#66695f}
+.christmas-support{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #b7c9b6;border-radius:22px;background:#426c59;color:white;font:650 10px var(--sans);cursor:pointer;white-space:nowrap;transition:background .18s,transform .18s}
+.christmas-support:hover{background:#315541;transform:translateY(-1px)}
+.christmas-support span{font-size:14px}
+@media(max-width:760px){
+ .christmas-sticker{font-size:9px;padding:5px 7px;gap:3px}
+ .christmas-sticker img{width:17px;height:17px}
+ .christmas-ribbon{gap:11px;padding:19px 13px 13px;min-height:82px;flex-wrap:wrap}
+ .christmas-santa{width:39px;height:39px}
+ .christmas-message-copy{flex-basis:calc(100% - 55px)}
+ .christmas-message-copy strong{font-size:12px}
+ .christmas-message-copy span{font-size:10px}
+ .christmas-support{margin-left:50px;padding:8px 12px}
+}
+@media(max-width:420px){
+ .christmas-sticker span{display:none}
+ .christmas-sticker{padding:5px 6px}
+ .christmas-ribbon{gap:9px}
+ .christmas-message-copy strong{font-size:11px}
+ .christmas-message-copy span{font-size:9px}
+ .christmas-support{margin-left:48px}
+}
