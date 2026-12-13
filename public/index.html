@@ -30,13 +30,7 @@
         <span>ask a stranger<span class="brand-period">.</span></span>
       </a>
       <div class="top-note"><span class="status-dot"></span> A little more human, anonymously</div>
-      <div class="top-donation-icons" aria-label="Support options">
-        <button class="top-donation-icon" type="button" data-open-support aria-label="Bitcoin donation" title="Bitcoin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v16M15 4v16M7 7h8a3 3 0 0 1 0 6H7h9a3 3 0 0 1 0 6H7"/><path d="M11 2v2M13 20v2"/></svg></button>
-        <button class="top-donation-icon" type="button" data-open-support aria-label="Solana donation" title="Solana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-3 3H2l3-3ZM5 14h14l-3 3H2l3-3Z"/></svg></button>
-        <button class="top-donation-icon" type="button" data-open-support aria-label="USDT donation" title="USDT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M12 5v14M7 9h10M8 19h8"/></svg></button>
-        <a class="top-donation-icon" href="https://buymeacoffee.com/ask.a.stranger?new=1" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" title="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8ZM17 10h2a2 2 0 0 1 0 4h-2M7 4c0 1 1 1 1 2M12 4c0 1 1 1 1 2"/></svg></a>
-        <button class="top-support-button" type="button" data-open-support><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.6 4.6 0 0 1 8.8-1.7 4.6 4.6 0 0 1 8.8 1.7Z"/></svg><span>Support us</span></button>
-      </div>
+      <button class="top-donate-button" type="button" data-open-support>♡ Donate to us</button>
       <button class="icon-button" id="privacyButton" aria-label="Privacy information" title="Privacy">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
       </button>
@@ -113,24 +107,24 @@
     <div class="modal-head"><div><p class="eyebrow small">KEEP THIS SPACE OPEN</p><h2 id="supportTitle">Help keep it running.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div>
     <p class="support-intro">Ask A Stranger is free to use. If you enjoy this little corner of the internet, you can voluntarily help with the costs of keeping it online. Every contribution is appreciated; there's no pressure.</p>
     <div class="donation-method">
-      <div><span class="donation-label">BITCOIN · BTC</span><code class="donation-address">bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9</code></div>
+      <div><span class="donation-label">${icon("bitcoin","Bitcoin")} BITCOIN · BTC</span><code class="donation-address">bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9</code></div>
       <button class="button button-outline donation-copy" type="button" data-copy-donation="bc1qmxgnr9kgmej09e0ydsl9adf5az628eu0a9vfq9">Copy address</button>
     </div>
     <div class="donation-method">
-      <div><span class="donation-label">SOLANA · SOL</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
+      <div><span class="donation-label">${icon("solana","Solana")} SOLANA · SOL</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
       <button class="button button-outline donation-copy" type="button" data-copy-donation="CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK">Copy address</button>
     </div>
     <div class="donation-method">
-      <div><span class="donation-label">USDT · SOLANA NETWORK</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
+      <div><span class="donation-label">${icon("tether","Tether")} USDT · SOLANA NETWORK</span><code class="donation-address">CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK</code></div>
       <button class="button button-outline donation-copy" type="button" data-copy-donation="CGbSQPVtiP7FGh2MiX7XW1urGTTTRnxgzzaqfirH5KSK">Copy address</button>
       <p class="donation-warning">Only send USDT using the Solana network to this address. Do not send USDT over another network.</p>
     </div>
     <div class="donation-method">
-      <div><span class="donation-label">BUY ME A COFFEE</span><span class="support-footnote">Prefer a quick one-time contribution? Support us through Buy Me a Coffee.</span></div>
+      <div><span class="donation-label">${icon("buymeacoffee","Buy Me a Coffee")} BUY ME A COFFEE</span><span class="support-footnote">Prefer a quick one-time contribution? Support us through Buy Me a Coffee.</span></div>
       <a class="button button-primary donation-copy" href="https://buymeacoffee.com/ask.a.stranger?new=1" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
     </div>
     <div class="donation-method">
-      <div><span class="donation-label">PAYPAL</span><code class="donation-address">jonathanmwaniki07@gmail.com</code></div>
+      <div><span class="donation-label">${icon("paypal","PayPal")} PAYPAL</span><code class="donation-address">jonathanmwaniki07@gmail.com</code></div>
       <button class="button button-outline donation-copy" type="button" data-copy-donation="jonathanmwaniki07@gmail.com">Copy email</button>
     </div>
     <p class="support-footnote">Please double-check the network and address in your wallet before confirming a transfer. Donations are voluntary and are not required to use the app.</p>
