@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+<title id="title">Wrapped Christmas present</title>
+<path d="M13 39h70v48H13z" fill="#d94e50" stroke="#a9363b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M9 31h78v14H9z" fill="#ed6860" stroke="#a9363b" stroke-width="2"/>
+<path d="M42 31h12v56H42z" fill="#f4d36f"/><path d="M42 31h12v14H42z" fill="#ffe49a"/>
+<path d="M48 31c-19 0-27-5-24-15 3-9 17-5 24 15Z" fill="#f4d36f" stroke="#b88732" stroke-width="2"/>
+<path d="M48 31c19 0 27-5 24-15-3-9-17-5-24 15Z" fill="#f4d36f" stroke="#b88732" stroke-width="2"/>
+<circle cx="48" cy="31" r="5" fill="#ffe49a" stroke="#b88732" stroke-width="1.5"/>
+<path d="M19 53h13m-13 8h8m42-8h8m-8 8h8" stroke="#f58a7d" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>
